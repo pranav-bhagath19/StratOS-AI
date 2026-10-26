@@ -45,17 +45,15 @@ Open `.env` and fill in the required keys:
 *   `SEARCH_PROVIDER`: Defaults to `duckduckgo`. Can be changed to `brave` if you have a `BRAVE_API_KEY`.
 
 ### Step 1.4: Run the Backend Server
-Start the development server with `uvicorn`. Ensure `PYTHONPATH` points to the workspace root directory so the package imports work correctly:
+Start the development server with `uvicorn` (the project root is automatically resolved by the server):
 
 **From the `backend` folder (PowerShell):**
 ```powershell
-$env:PYTHONPATH=".."
 uv run uvicorn main:app --reload --port 8000
 ```
 
 **Alternatively, from the project root (PowerShell):**
 ```powershell
-$env:PYTHONPATH="."
 uv run --project backend uvicorn backend.main:app --reload --port 8000
 ```
 
