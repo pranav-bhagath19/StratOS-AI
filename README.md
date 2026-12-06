@@ -4,15 +4,13 @@
 
 ### Autonomous competitive intelligence for B2B revenue and strategy teams
 
-**StratOS AI turns live public-web signals into verified, recurring competitive
-intelligence and decisive executive action briefs.**
-
+**StratOS AI turns live public-web signals into verified, recurring competitive intelligence and decisive executive action briefs.**
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black?style=flat-square)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square)
 ![LangGraph](https://img.shields.io/badge/LangGraph-0.2-1c3d5a?style=flat-square)
 ![OpenRouter](https://img.shields.io/badge/OpenRouter-Claude%203.5-D97757?style=flat-square)
-![Stage](https://img.shields.io/badge/stage-pre--seed%20·%20working%20MVP-22c55e?style=flat-square)
+![Stage](https://img.shields.io/badge/stage-pre--seed%20A%20working%20MVP-22c55e?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-zinc?style=flat-square)
 
 ![StratOS AI landing page](docs/screenshots/final-01-landing.png)
@@ -23,35 +21,23 @@ intelligence and decisive executive action briefs.**
 
 ## One-line value proposition
 
-StratOS AI is an autonomous competitive-intelligence platform that turns live
-public-web signals into verified, recurring intelligence and a decisive executive
-action brief — for B2B revenue and strategy teams who currently do this by hand.
+StratOS AI is an autonomous competitive-intelligence platform that turns live public-web signals into verified, recurring intelligence and a decisive executive action brief — for B2B revenue and strategy teams who currently do this by hand.
 
 ---
 
 ## The problem
 
-Most B2B companies do not have a competitive-intelligence team. Revenue,
-product-marketing, and strategy leaders track competitors and strategic accounts by
-hand — a browser tab, a Google alert, a spreadsheet updated when someone remembers. By
-the time a competitor's pricing change, funding event, leadership move, or product
-launch is noticed, the window to respond has often already closed.
+Most B2B companies do not have a competitive-intelligence team. Revenue, product-marketing, and strategy leaders track competitors and strategic accounts by hand — a browser tab, a Google alert, a spreadsheet updated when someone remembers. By the time a competitor's pricing change, funding event, leadership move, or product launch is noticed, the window to respond has often already closed.
 
-The signal exists in real time on the public web. The bottleneck is **reliable access
-to that web at scale** — much of the highest-value content sits behind bot protection,
-JavaScript rendering, or complex page layouts — combined with the analyst time to
-research it, challenge it, verify it, and turn it into a decision.
+The signal exists in real time on the public web. The bottleneck is **reliable access to that web at scale** — much of the highest-value content sits behind bot protection, JavaScript rendering, or complex page layouts — combined with the analyst time to research it, challenge it, verify it, and turn it into a decision.
 
-Existing tools each miss one leg of that: one-shot answer engines don't monitor;
-dashboards are structured but stale; hiring an analyst is slow and expensive. None of
-them deliver a *recurring, verified, decisive* recommendation.
+Existing tools each miss one leg of that: one-shot answer engines don't monitor; dashboards are structured but stale; hiring an analyst is slow and expensive. None of them deliver a *recurring, verified, decisive* recommendation.
 
 ---
 
 ## The product
 
-Point StratOS AI at a target — a competitor or a strategic account — and it runs a
-five-agent pipeline that plans the research, executes it across the live web via modular intelligence tools, adversarially challenges the findings, scores its own confidence, and commits to an **Executive Strategic Brief**:
+Point StratOS AI at a target — a competitor or a strategic account — and it runs a five-agent pipeline that plans the research, executes it across the live web via modular intelligence tools, adversarially challenges the findings, scores its own confidence, and commits to an **Executive Strategic Brief**:
 
 - **Market Move Score** (0–100) — how urgent/material the signal is
 - **Recommended Move** — ATTACK / DEFEND / ESCALATE / WAIT / MONITOR (a decision, not a summary)
@@ -59,15 +45,13 @@ five-agent pipeline that plans the research, executes it across the live web via
 - **Action Pack** — sequenced actions for Immediate / This Week / Watch
 - **Coordinator Rationale** — why this move was chosen over the alternatives
 
-Briefs can be copied as Markdown, exported to PDF, shared via a public link, delivered
-to Slack, and re-run on a recurring schedule so the intelligence stays current.
+Briefs can be copied as Markdown, exported to PDF, shared via a public link, delivered to Slack, and re-run on a recurring schedule so the intelligence stays current.
 
 ---
 
 ## Who it is for
 
-The **initial market wedge is Competitive Intelligence** for B2B teams that research
-competitors and strategic accounts manually today:
+The **initial market wedge is Competitive Intelligence** for B2B teams that research competitors and strategic accounts manually today:
 
 - Competitive Intelligence
 - Revenue Operations
@@ -75,9 +59,7 @@ competitors and strategic accounts manually today:
 - Strategy teams
 - B2B founders and commercial leaders
 
-Typical fit: **B2B companies of roughly 50–1,000 employees.** StratOS is a platform,
-not three products — Supplier Watch and Threat Surface (below) are **expansion modules**
-that reuse the same engine, not separate businesses.
+Typical fit: **B2B companies of roughly 50–1,000 employees.** StratOS is a platform, not three products — Supplier Watch and Threat Surface (below) are **expansion modules** that reuse the same engine, not separate businesses.
 
 ---
 
@@ -112,8 +94,7 @@ graph LR
 | **Verifier** | Resolves challenges and scores confidence by *evidence quality*, not step count. Empty/timed-out steps limit scope; they don't by themselves lower confidence. |
 | **Coordinator** | Synthesizes the Executive Strategic Brief and commits to a move with an explicit rationale. |
 
-The LLM layer uses Anthropic Claude Sonnet via OpenRouter, orchestrated
-with LangGraph. See [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
+The LLM layer uses Anthropic Claude Sonnet via OpenRouter, orchestrated with LangGraph. See [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
 
 ---
 
@@ -152,17 +133,13 @@ Every brief distinguishes:
 - **Recommendation** — the Coordinator's decisive move and why it beat the alternatives.
 - **Confidence** — a 0–100 quality score for the evidence found.
 
-The Scout → Verifier stages exist specifically to reduce false confidence: findings
-are challenged before they are scored, and confidence reflects corroboration quality.
+The Scout → Verifier stages exist specifically to reduce false confidence: findings are challenged before they are scored, and confidence reflects corroboration quality.
 
 ---
 
 ## Recurring monitoring
 
-Analyses can run on a schedule (via Inngest) so intelligence stays current instead of
-being a one-off lookup. Each run **diffs against the prior run** on the same target —
-score delta, confidence delta, move change, new vs. resolved findings — so a reader sees
-*what changed*, which is the actual job of competitive intelligence.
+Analyses can run on a schedule (via Inngest) so intelligence stays current instead of being a one-off lookup. Each run **diffs against the prior run** on the same target — score delta, confidence delta, move change, new vs. resolved findings — so a reader sees *what changed*, which is the actual job of competitive intelligence.
 
 ---
 
@@ -178,9 +155,7 @@ StratOS runs in two clearly separated modes:
 | Freshness | Current as of the run | As stale as the fixture's `Facts as-of` date |
 | Labeling | UI streams real-time agent events during the run | Every fixture is stamped `DETERMINISTIC DEMO FIXTURE` |
 
-The sample briefs in this repo are **deterministic demo fixtures** so a reviewer can see
-the output format without credentials. They are not, and do not claim to be, live runs.
-See [docs/sample-briefs/README.md](docs/sample-briefs/README.md).
+The sample briefs in this repo are **deterministic demo fixtures** so a reviewer can see the output format without credentials. They are not, and do not claim to be, live runs. See [docs/sample-briefs/README.md](docs/sample-briefs/README.md).
 
 There is also a **cached path**: structured scraper results are cached in Cloud Firestore or local storage (`firebase_local.json`, 24h TTL), so a repeat analysis on the same target returns the cached structured profile quickly instead of re-triggering a snapshot.
 
@@ -202,16 +177,13 @@ There is also a **cached path**: structured scraper results are cached in Cloud 
 | Deterministic demo fixtures (labeled) | Provided |
 | Paying customers / active pilots / revenue | **None claimed** — see Startup Status |
 
-Statuses describe what is in the codebase. Live execution requires an OpenRouter API key (see [Environment variables](#environment-variables)).
+> **Important**: Statuses describe what is in the codebase. Live execution requires an OpenRouter API key (see [Environment variables](#environment-variables)). The system has known reliability issues in live mode — see [Known Issues & Reliability](#known-issues--reliability).
 
 ---
 
 ## Initial market
 
-Competitive Intelligence for B2B revenue and strategy teams (≈50–1,000 employees) who
-research competitors and strategic accounts manually today. This is the **wedge** — one
-buyer, one recurring job-to-be-done — not a horizontal "intelligence for everything"
-pitch.
+Competitive Intelligence for B2B revenue and strategy teams (≈50–1,000 employees) who research competitors and strategic accounts manually today. This is the **wedge** — one buyer, one recurring job-to-be-done — not a horizontal "intelligence for everything" pitch.
 
 ## Expansion modules
 
@@ -220,8 +192,7 @@ The same engine supports adjacent verticals, kept deliberately secondary to the 
 - **Supplier Watch** — supplier financial-health and supply-chain risk monitoring.
 - **Threat Surface** — security/compliance exposure monitoring.
 
-These demonstrate that the platform is extensible; they are not positioned as three
-separate startups.
+These demonstrate that the platform is extensible; they are not positioned as three separate startups.
 
 ---
 
@@ -254,7 +225,7 @@ flowchart TD
     end
     R --> ProviderLayer
     LLM["Claude / OpenRouter"] --> P & Sk & V & C
-    DB["Database · Firestore / firebase_local.json"] --> API
+    DB["Database — Firestore / firebase_local.json"] --> API
     Inngest["Inngest Scheduler"] --> API
 ```
 
@@ -296,13 +267,13 @@ Open `http://localhost:3000` → **Open StratOS** → deploy an analysis.
 | Variable | Description & Where to get it |
 |---|---|
 | `OPENROUTER_API_KEY` | **Required.** OpenRouter dashboard API Keys (powers LLM operations) |
+| `OPENROUTER_MODEL` | Model to use (default: `anthropic/claude-3.5-sonnet`) |
 | `SEARCH_PROVIDER` | `duckduckgo` (default keyless search) or `brave` |
 | `BRAVE_API_KEY` | Optional. Brave Search API dashboard (fallback search provider) |
 | `FIREBASE_PROJECT_ID` / `FIREBASE_PRIVATE_KEY` / `FIREBASE_CLIENT_EMAIL` | Optional. Firebase Console → Service Accounts. Omitting these automatically falls back to local database `firebase_local.json`. |
 | `NEXT_PUBLIC_API_URL` | Frontend env (default `http://localhost:8000`) |
 
-`backend/.env` is git-ignored and must never be committed. `.env.example` ships with
-empty placeholder values only.
+`backend/.env` is git-ignored and must never be committed. `.env.example` ships with empty placeholder values only.
 
 ---
 
@@ -335,32 +306,55 @@ npm run build
 - **Database:** Firebase Cloud Firestore (automatically falls back to zero-config local file database `firebase_local.json`).
 - **Scheduler:** Inngest (`/api/inngest`).
 
+---
+
+## Known Issues & Reliability
+
+**This section exists to be honest with anyone evaluating the system.**
+
+A complete forensic audit ([STRATOS_COMPLETE_AUDIT.md](STRATOS_COMPLETE_AUDIT.md)) identified critical reliability issues that affect live demos:
+
+| Issue | Impact | Status |
+|-------|--------|--------|
+| **LLM failover only catches HTTP 429** — 503/502/timeout errors crash the pipeline immediately | Planner/Scout/Verifier/Coordinator all crash on upstream provider overload | **Unfixed** — see `intelligence/agents/base/llm.py` |
+| **No try/except around LLM calls** in any agent | Unhandled exceptions abort the entire LangGraph execution | **Unfixed** |
+| **Playwright thread deadlock on Windows** — concurrent `sync_playwright()` in `asyncio.to_thread` hangs worker threads | Researcher hangs up to 160s on `scraper_linkedin` / `browser_render` | **Unfixed** — see `intelligence/tools/browser/playwright.py` |
+| **160s timeout on LinkedIn scraper** | Pipeline stalls for 2.6 minutes on authwall/hang | **Unfixed** |
+| **DuckDuckGo concurrent rate limiting** — 3 parallel searches from same IP get HTTP 202 | Search steps return empty, degrading findings | **Unfixed** |
+| **Firebase Admin SDK concurrent init race** | `ValueError: default Firebase app already exists` under parallel cache lookups | **Unfixed** |
+| **Frontend masks failures** — shows "COMPLETE" with blank screen when backend crashes | Judges/users see false success | **Unfixed** — see `frontend/app/dashboard/page.tsx` |
+
+**Demo readiness assessment (from audit): NOT DEMO READY (0% reliability in 10 consecutive runs).**
+
+**To make it demo-ready, the following P0 fixes are required:**
+1. Fix OpenRouter model routing & 5xx failover loop in `intelligence/agents/base/llm.py`
+2. Add try/except with deterministic fallbacks in all four LLM-powered agents
+3. Fix Playwright concurrency / thread deadlock (isolate or bypass for demo)
+4. Fix frontend false-success masking (show clear error state on failure)
+
+These are documented in detail in [STRATOS_COMPLETE_AUDIT.md](STRATOS_COMPLETE_AUDIT.md) with ranked critical fixes (P0/P1/P2).
+
+---
+
 ## Startup Status
 
-StratOS AI is a **bootstrapped, founder-led, pre-seed** product with a **working MVP**
-and a production-oriented architecture. We are preparing structured **design-partner
-pilots** with B2B teams that rely on manual competitor and strategic-account research.
+StratOS AI is a **bootstrapped, founder-led, pre-seed** product with a **working MVP codebase** and a production-oriented architecture. We are preparing structured **design-partner pilots** with B2B teams that rely on manual competitor and strategic-account research.
 
 To be explicit about what is **not** claimed:
 
 - No paid revenue.
 - No active paying customers or logos.
 - No active pilots yet (we are preparing outreach).
-- No usage, performance, accuracy, cost-saving, or time-saving metrics are asserted as
-  results — any such numbers in our docs are **target metrics** or **evaluation
-  frameworks**, clearly labeled.
+- No usage, performance, accuracy, cost-saving, or time-saving metrics are asserted as results — any such numbers in our docs are **target metrics** or **evaluation frameworks**, clearly labeled.
+- Live reliability issues exist (see [Known Issues & Reliability](#known-issues--reliability)).
 
 ---
 
 ## Design partner program
 
-We are opening a small **design-partner program** for CI, RevOps, Product Marketing,
-Strategy, and B2B-founder teams. Partners help us validate recurring usage and decision
-usefulness on real targets. What it involves, what partners receive, what is *not* yet
-guaranteed, and how data is handled: [docs/development/DESIGN_PARTNER_PROGRAM.md](docs/development/DESIGN_PARTNER_PROGRAM.md).
+We are opening a small **design-partner program** for CI, RevOps, Product Marketing, Strategy, and B2B-founder teams. Partners help us validate recurring usage and decision usefulness on real targets. What it involves, what partners receive, what is *not* yet guaranteed, and how data is handled: [docs/development/DESIGN_PARTNER_PROGRAM.md](docs/development/DESIGN_PARTNER_PROGRAM.md).
 
-To express interest, open a GitHub issue on this repository (the verifiable contact
-channel) — see the program doc for details.
+To express interest, open a GitHub issue on this repository (the verifiable contact channel) — see the program doc for details.
 
 ---
 
@@ -380,19 +374,17 @@ Sequencing depends on design-partner feedback, not a fixed date.
 
 - Live behavior requires a valid OpenRouter API key; without it, LLM agents cannot run.
 - Sample briefs are deterministic demo fixtures and may be stale.
-- LLM output can be wrong; the Scout/Verifier stages reduce but do not eliminate that
-  risk. Briefs are decision support, not ground truth.
+- LLM output can be wrong; the Scout/Verifier stages reduce but do not eliminate that risk. Briefs are decision support, not ground truth.
+- Known reliability issues in live mode (see above) — the codebase implements the architecture but has not been hardened for production traffic.
 
 ---
 
 ## Security and responsible data use
 
-- StratOS accesses **public** web data and does not attempt to defeat authentication or
-  access private/logged-in content.
+- StratOS accesses **public** web data and does not attempt to defeat authentication or access private/logged-in content.
 - Secrets live only in git-ignored `.env` files; `.env.example` contains no real values.
 - Firebase Admin private credentials are used server-side only.
-- Briefs are decision support and should be independently validated before high-stakes
-  action.
+- Briefs are decision support and should be independently validated before high-stakes action.
 
 ---
 
@@ -407,8 +399,3 @@ StratOS AI originated as a functional prototype for autonomous competitive intel
 MIT — see [LICENSE](LICENSE).
 
 Built by [Pranav Sai Bhagath V](https://github.com/pranav-bhagath19) — AI/ML developer. Contact via [GitHub issues](https://github.com/pranav-bhagath19/StratOS-AI/issues).
-
-   
-    
- 
-
